@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About Us - RIDE & GEAR MOTOHUB</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for easier color management */
+        :root {
+            --grad-start: #D32F2F; /* Brand Red */
+            --grad-end: #1d1d1f;   /* Dark background */
+            --brand-red: #e53935;  /* A slightly lighter red, also used for actions */
+            --light-text: #ccc;
+        }
+
+        /* Global styling for dark mode */
+        * { box-sizing: border-box; }
+        body {
+            font-family: Roboto, sans-serif;
+            margin: 0;
+            background: #111; /* Very Dark Background */
+            color: #fff;
+        }
+
+        /* Navbar (Existing Styles Retained) */
+        .my-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #1a1a1a;
+        }
+        .my-navbar .nav-wrapper a {
+            color: #fff;
+        }
+        .brand-logo.logo-container {
+            display: flex !important;
+            align-items: center;
+            height: 100%; 
+            font-family: Poppins, sans-serif;
+            font-weight: 800;
+            padding: 0 15px; 
+            justify-content: center; 
+        }
+        .navbar-logo {
+            height: 35px;
+            margin-right: 0;
+            object-fit: contain;
+        }
+        .sidenav {
+            padding-top: 56px;
+        }
+        
+        /* === CORE CONTENT STYLING === */
+        .about-content {
+            padding: 40px 0;
+            background: #1a1a1a; 
+        }
+
+        .about-content h1 {
+            font-family: Poppins, sans-serif;
+            font-weight: 800;
+            font-size: 40px;
+            color: var(--brand-red);
+            text-align: center;
+            margin-bottom: 40px; 
+            border-bottom: 3px solid var(--brand-red);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Card container for Mission/Vision/Goals Box */
+        .about-card {
+            background: #2a2a2a; 
+            color: #fff;
+            padding: 25px; 
+            border-radius: 8px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            border-left: 5px solid var(--brand-red); 
+        }
+        
+        /* Heading styling for Mission/Vision - COLOR CHANGED TO RED */
+        .about-card h2, .about-card h3 {
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            /* COLOR CHANGE HERE */
+            color: var(--brand-red); 
+            margin-top: 0;
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+            font-size: 24px; 
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-card h2 i, .about-card h3 i {
+            font-size: 28px; 
+            margin-right: 10px;
+            color: var(--brand-red);
+        }
+        
+        /* Paragraph Styling: */
+        .about-content p {
+            font-size: 17px; 
+            line-height: 1.7; 
+            color: var(--light-text);
+            text-transform: none; 
+        }
+
+        /* Goals/Purpose Section Styling (Now inside the .goals-box) */
+        .goals-box {
+            /* Inherits most styling from .about-card but we adjust padding/margin for nesting */
+            padding-top: 25px; 
+            padding-bottom: 25px;
+            margin-top: 30px;
+        }
+
+        /* Goal Box Heading - COLOR CHANGED TO RED */
+        .goals-box h4 {
+            font-family: Poppins, sans-serif;
+            font-weight: 800;
+            /* COLOR CHANGE HERE */
+            color: var(--brand-red); 
+            text-align: center;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 30px; 
+        }
+        
+        .goal-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .goal-item i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--brand-red);
+            padding-top: 2px;
+        }
+        .goal-item p {
+            margin: 0;
+            font-size: 16px; 
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer { padding: 0; background: #0b0b0b; color: #ccc; }
+        footer a { color: #ccc; }
+        
+        /* Responsive tweaks */
+        @media (max-width: 992px) {
+            .goals-box .col.m6 {
+                margin-bottom: 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .about-content h1 { font-size: 32px; margin-bottom: 30px; }
+            .about-card h2, .about-card h3 { font-size: 20px; }
+            .about-card h2 i, .about-card h3 i { font-size: 24px; }
+            .brand-logo.logo-container { justify-content: flex-start; }
+            .goals-box h4 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="my-navbar" role="navigation" aria-label="Main Navigation">
+        <div class="nav-wrapper container" style="padding:0 20px;">
+            <a href="index.html" class="brand-logo logo-container">
+                <img src="/images /logo.png" alt="Ride & Gear Logo Icon" class="navbar-logo">
+                </a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger" aria-label="Open menu">
+                <i class="material-icons">menu</i>
+            </a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down" style="display:flex; align-items:center; gap:20px;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-nav" aria-label="Mobile Navigation">
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <section class="about-content">
+        <div class="container center-align">
+            <h1>All About RIDE & GEAR MOTOHUB</h1>
+        </div>
+        
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m6">
+                    <div class="about-card">
+                        <h2><i class="material-icons">explore</i> OUR MISSION</h2>
+                        <p>
+                            Is to provide riders with <strong>high-quality equipment and protective gear</strong> that seamlessly blends <strong>safety, comfort, and style</strong>, ensuring confidence on every ride.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col s12 m6">
+                    <div class="about-card">
+                        <h3><i class="material-icons">lightbulb_outline</i> OUR VISION</h3>
+                        <p>
+                            Is to be <strong>every rider's top choice</strong> for safety gear and service, making every journey safer and more exciting, and fostering a community built on trust.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-card goals-box">
+                <h4>OUR CORE GOALS & COMMITMENTS</h4>
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="col s12 m6">
+                        <div class="goal-item">
+                            <i class="material-icons">security</i>
+                            <p>
+                                <strong>Promote Road Safety</strong> by equipping riders with durable, reliable, and comfortable protective gear.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="goal-item">
+                            <i class="material-icons">paid</i>
+                            <p>
+                                Provide <strong>High-Quality Maintenance</strong> and equipment at the most <strong>affordable and competitive prices</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="goal-item">
+                            <i class="material-icons">handyman</i>
+                            <p>
+                                Offer <strong>Expert Technical Services</strong> and upgrades to keep every motorcycle running at peak performance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="goal-item">
+                            <i class="material-icons">favorite_border</i>
+                            <p>
+                                Cultivate <strong>Customer Loyalty</strong> through exceptional service and genuine passion for the riding community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="page-footer" style="background:#0b0b0b;">
+        <div class="footer-copyright" style="background: #000;">
+            <div class="container center-align">
+                © 2025 Ride & Gear Moto Hub
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var elems = document.querySelectorAll('.sidenav');
+            M.Sidenav.init(elems, {
+                closeOnClick: false
+            });
+        });
+    </script>
+
+</body>
+</html>

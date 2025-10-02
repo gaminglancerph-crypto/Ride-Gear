@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact - RIDE & GEAR MOTOHUB</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --brand-red: #e53935;  /* Primary Action Red */
+            --brand-red-dark: #b71c1c; /* Darker Red for Hover */
+            --dark-bg: #111111;
+            --card-bg: #1e1e1e; /* Slightly lighter card background */
+            --text-color: #f0f0f0;
+            --secondary-text: #bdbdbd;
+        }
+
+        /* Global Styling */
+        * { box-sizing: border-box; }
+        body {
+            font-family: Roboto, sans-serif;
+            margin: 0;
+            background: var(--dark-bg);
+            color: var(--text-color);
+        }
+
+        /* Navbar Styling (Kept from previous files) */
+        .my-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #1a1a1a;
+            border-bottom: 2px solid var(--brand-red-dark);
+        }
+        .nav-wrapper.container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            position: relative; 
+        }
+        .navbar-logo {
+            height: 35px;
+            object-fit: contain;
+        }
+        .brand-logo-centered {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0 !important;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+        .sidenav {
+            padding-top: 56px; 
+        }
+
+        /* Contact Page Content Styling */
+        .contact-content {
+            padding: 50px 0 80px 0;
+            min-height: 80vh;
+        }
+        .contact-content h1 {
+            font-family: Poppins, sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: var(--brand-red);
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(229, 57, 53, 0.5);
+        }
+        .contact-content > p { /* Target the main descriptive paragraph */
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--secondary-text);
+            margin-bottom: 50px;
+        }
+        
+        /* Form & Info Card Styling */
+        .contact-info-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            height: 100%; /* Important for equal height in row */
+        }
+        
+        /* Info Boxes Styling */
+        .info-item h5 {
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            color: var(--brand-red);
+            display: flex;
+            align-items: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .info-item h5 i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        .info-item p {
+            color: var(--secondary-text);
+            margin: 5px 0;
+        }
+        
+        /* Form Specific Styles */
+        .contact-form-card {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        label {
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #333;
+            color: var(--text-color);
+            box-shadow: none;
+            box-sizing: border-box;
+            height: 50px;
+        }
+        textarea {
+            height: 150px;
+            resize: vertical;
+            padding: 15px 10px;
+        }
+        input:focus:not([readonly]), textarea:focus:not([readonly]) {
+            border-bottom: 1px solid var(--brand-red) !important;
+            box-shadow: 0 1px 0 0 var(--brand-red) !important;
+        }
+        
+        /* Submit Button Style */
+        .btn-submit {
+            background-color: var(--brand-red) !important;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 0 20px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+            display: block;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background-color: var(--brand-red-dark) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="my-navbar" role="navigation" aria-label="Main Navigation">
+        <div class="nav-wrapper container" style="padding:0 20px;">
+            
+            <a href="index.html" class="brand-logo-centered">
+                <img src="/images /logo.png" alt="Ride & Gear Logo Icon" class="navbar-logo">
+            </a>
+
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger" aria-label="Open menu">
+                <i class="material-icons">menu</i>
+            </a>
+            
+            <ul id="nav-mobile" class="hide-on-med-and-down" style="display:flex; align-items:center; gap:20px;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li class="active"><a href="contact.html" style="color:var(--brand-red);">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-nav" aria-label="Mobile Navigation">
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <section class="contact-content">
+        <div class="container">
+            <h1>CONTACT US</h1>
+            <p>If you have a technical question, need support with an order, or simply want to share your passion for motorcycles, we’re here to assist. Connect with us anytime through the contact options below!</p>
+
+            <div class="row">
+                
+                <div class="col s12 m4">
+                    <div class="contact-info-card">
+                        <div class="info-item">
+                            <h5><i class="material-icons">place</i> Visit Our Showroom</h5>
+                            <p>C Lawis Ext KingsVille Hills</p>
+                            <p>Rizal, San Isidro, 1870</p>
+                        </div>
+                        <div class="info-item" style="margin-top: 30px;">
+                            <h5><i class="material-icons">phone</i> Call or Message</h5>
+                            <p>Phone: 09178253612</p>
+                            <p>Mobile: 09179274672</p>
+                        </div>
+                        <div class="info-item" style="margin-top: 30px;">
+                            <h5><i class="material-icons">email</i> Email Us</h5>
+                            <p>Gmail: RIDE&GEAR@gmail.com</p>
+                            <p>Sales: Sales@ridegear.ph</p>
+                        </div>
+                        <div class="info-item" style="margin-top: 30px;">
+                            <h5><i class="material-icons">schedule</i> Business Hours</h5>
+                            <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                            <p>Saturday: 9:00 AM - 4:00 PM</p>
+                            <p>Sunday: **Closed**</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m8">
+                    <div class="contact-info-card">
+                        <h4>Send Us A Message</h4>
+                        <p style="text-align: left; margin-bottom: 25px;">Fill out the form below for general inquiries, and we will respond within 24 hours.</p>
+
+                        <form action="#" method="POST">
+                            
+                            <div class="input-field">
+                                <label for="name">Name:</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="input-field">
+                                <label for="subject">Subject:</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="message">Message:</label>
+                                <textarea id="message" name="message" class="materialize-textarea" rows="4" required></textarea>
+                            </div>
+                            
+                            <button class="btn waves-effect waves-light btn-submit" type="submit" name="action">
+                                Send Message
+                                <i class="material-icons right">send</i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer" style="background:#0b0b0b;">
+        <div class="footer-copyright" style="background: #000;">
+            <div class="container center-align">
+                © 2025 Ride & Gear Moto Hub
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Sidenav
+            var sidenavElems = document.querySelectorAll('.sidenav');
+            M.Sidenav.init(sidenavElems, {
+                closeOnClick: true
+            });
+        });
+    </script>
+
+</body>
+</html>

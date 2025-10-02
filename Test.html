@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Products - RIDE & GEAR MOTOHUB</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --brand-red: #e53935;  /* Primary Action Red */
+            --brand-red-dark: #b71c1c; /* Darker Red for Hover */
+            --dark-bg: #111111;
+            --card-bg: #1e1e1e; /* Slightly lighter card background */
+            --text-color: #f0f0f0;
+            --secondary-text: #bdbdbd;
+        }
+
+        /* Global Styling */
+        * { box-sizing: border-box; }
+        body {
+            font-family: Roboto, sans-serif;
+            margin: 0;
+            background: var(--dark-bg);
+            color: var(--text-color);
+        }
+
+        /* Navbar */
+        .my-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #1a1a1a;
+            border-bottom: 2px solid var(--brand-red-dark);
+        }
+        .navbar-logo {
+            height: 35px;
+            object-fit: contain;
+        }
+        .sidenav {
+            padding-top: 56px; 
+        }
+        
+        /* Page Content Styling */
+        .products-content {
+            padding: 50px 0 80px 0;
+            background: #1a1a1a; 
+            min-height: 80vh;
+        }
+        .products-content h1 {
+            font-family: Poppins, sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: var(--brand-red);
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(229, 57, 53, 0.5);
+        }
+
+        /* Category Titles */
+        .category-header {
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: var(--text-color);
+            border-left: 5px solid var(--brand-red);
+            padding-left: 15px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+        .category-header:first-of-type {
+            margin-top: 0;
+        }
+        
+        /* Product Card Styling */
+        .product-card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(229, 57, 53, 0.3);
+        }
+
+        /* Card Image Area - NOT clickable anymore */
+        .card-image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background-color: #333;
+            /* Removed: cursor: pointer; */ 
+        }
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .card-image-container img {
+            transform: scale(1.08);
+        }
+        
+        /* Card Content */
+        .card-content {
+            padding: 20px 15px;
+            text-align: center;
+        }
+        .card-content .product-name {
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0;
+            color: var(--text-color);
+            line-height: 1.2;
+        }
+        
+        /* Card Action Link - The Modal Trigger */
+        .card-action {
+            background-color: #2a2a2a;
+            border-top: 1px solid #333;
+            text-align: center;
+            padding: 0 !important;
+        }
+        .card-action a {
+            color: var(--brand-red) !important;
+            font-weight: 700;
+            display: block;
+            padding: 15px 0;
+            transition: background-color 0.2s, color 0.2s;
+            letter-spacing: 1px;
+            cursor: pointer; /* Ensure the link shows it's interactable */
+        }
+        .card-action a:hover {
+            background-color: var(--brand-red);
+            color: white !important;
+        }
+
+        /* Modal Customization (Dark Theme) */
+        .modal {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 10px;
+            max-height: 90%;
+        }
+        .modal-content h4 {
+            font-family: Poppins, sans-serif;
+            color: var(--brand-red);
+            font-weight: 700;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .modal-content p {
+            color: var(--secondary-text);
+            line-height: 1.6;
+        }
+        .modal-footer {
+            background-color: #2a2a2a;
+            border-top: 1px solid #333;
+        }
+        .modal-footer .modal-close {
+            color: var(--brand-red) !important;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="my-navbar" role="navigation" aria-label="Main Navigation">
+        <div class="nav-wrapper container" style="padding:0 20px;">
+            <a href="index.html" class="brand-logo logo-container">
+                <img src="/IMAGGGESS/RIDE.png" alt="Ride & Gear Logo Icon" class="navbar-logo">
+            </a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger" aria-label="Open menu">
+                <i class="material-icons">menu</i>
+            </a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down" style="display:flex; align-items:center; gap:20px;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="active"><a href="products.html" style="color:var(--brand-red);">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-nav" aria-label="Mobile Navigation">
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <section class="products-content">
+        <div class="container">
+            <h1>RIDE & GEAR MOTOHUB PRODUCTS</h1>
+
+            <div class="row">
+                
+                <div class="col s12">
+                    <h2 class="category-header">RIDING GEAR / PROTECTIVE WEAR</h2>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/helmet.jpg" alt="Riding Helmet">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Helmets</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-helmets" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/jacket.jpg" alt="Riding Jacket">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Riding Jackets</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-jackets" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/gloves.jpg" alt="Motorcycle Gloves">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Gloves</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-gloves" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/pads.jpg" alt="Protective Pads">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Pads</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-pads" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/boots.jpg" alt="Riding Boots">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Boots</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-boots" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/goggles.jpg" alt="Riding Goggles">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Goggles</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-goggles" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/masks.jpg" alt="Face Masks">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Masks</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-masks" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col s12">
+                    <h2 class="category-header">SAFETY & ACCESSORIES</h2>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/light.jpg" alt="Safety Light">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Safety Light</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-light" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/bags.jpg" alt="Motorcycle Bags">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Bags</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-bags" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/mounts.jpg" alt="Phone Mounts">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Phone Mounts</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-mounts" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/mirrors.jpg" alt="Side Mirrors">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Side Mirrors</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-mirrors" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col s12">
+                    <h2 class="category-header">MOTORCYCLE PARTS</h2>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/chains.jpg" alt="Motorcycle Chains">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Chains</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-chains" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/sprockets.jpg" alt="Motorcycle Sprockets">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Sprockets</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-sprockets" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/brakepads.jpg" alt="Brake Pads">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Brake Pads</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-brakepads" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/tires.jpg" alt="Motorcycle Tires">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Tires</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-tires" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/sparkplugs.jpg" alt="Spark Plugs">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Spark Plugs</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-sparkplugs" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/batteries.jpg" alt="Motorcycle Batteries">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Batteries</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-batteries" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col s12">
+                    <h2 class="category-header">FLUIDS / MAINTENANCE</h2>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/brakefluid.jpg" alt="Brake Fluids">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Brake Fluids</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-brakefluid" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/engineoil.jpg" alt="Engine Oil">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Engine Oil</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-engineoil" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/coolant.jpg" alt="Coolant">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Coolant</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-coolant" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6 l4">
+                    <div class="card product-card">
+                        <div class="card-image-container">
+                            <img src="/path/to/product-images/patchkit.jpg" alt="Tire Patch kit">
+                        </div>
+                        <div class="card-content">
+                            <p class="product-name">Patch kit (for tire repair)</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-patchkit" class="modal-trigger">SPECS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                </div> 
+        </div>
+    </section>
+
+    <footer class="page-footer" style="background:#0b0b0b;">
+        <div class="footer-copyright" style="background: #000;">
+            <div class="container center-align">
+                © 2025 Ride & Gear Moto Hub
+            </div>
+        </div>
+    </footer>
+
+
+    <div id="modal-helmets" class="modal">
+        <div class="modal-content">
+            <h4>Helmets: Key Specifications</h4>
+            <p><strong>Safety Rating:</strong> ECE 22.05 & DOT Certified</p>
+            <p><strong>Shell Material:</strong> Advanced Polycarbonate Composite Shell (APC)</p>
+            <p><strong>Features:</strong> Pinlock ready visor, integrated sun shield, dynamic ventilation system, removable and washable interior padding.</p>
+            <p><strong>Weight:</strong> Approximately 1450g (Medium size)</p>
+            <p>This product offers maximum head protection with a focus on rider comfort and excellent airflow for long rides.</p>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a>
+        </div>
+    </div>
+
+    <div id="modal-jackets" class="modal">
+        <div class="modal-content">
+            <h4>Riding Jackets: Key Specifications</h4>
+            <p>This is where you place the description and specs for **Riding Jackets**. Populate this field with details like material, protection level (CE-rated armor), and weather resistance.</p>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a>
+        </div>
+    </div>
+    
+    <div id="modal-gloves" class="modal"><div class="modal-content"><h4>Gloves: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-pads" class="modal"><div class="modal-content"><h4>Pads: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-boots" class="modal"><div class="modal-content"><h4>Boots: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-goggles" class="modal"><div class="modal-content"><h4>Goggles: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-masks" class="modal"><div class="modal-content"><h4>Masks: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-light" class="modal"><div class="modal-content"><h4>Safety Light: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-bags" class="modal"><div class="modal-content"><h4>Bags: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-mounts" class="modal"><div class="modal-content"><h4>Phone Mounts: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-mirrors" class="modal"><div class="modal-content"><h4>Side Mirrors: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-chains" class="modal"><div class="modal-content"><h4>Chains: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-sprockets" class="modal"><div class="modal-content"><h4>Sprockets: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-brakepads" class="modal"><div class="modal-content"><h4>Brake Pads: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-tires" class="modal"><div class="modal-content"><h4>Tires: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-sparkplugs" class="modal"><div class="modal-content"><h4>Spark Plugs: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-batteries" class="modal"><div class="modal-content"><h4>Batteries: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-brakefluid" class="modal"><div class="modal-content"><h4>Brake Fluids: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-engineoil" class="modal"><div class="modal-content"><h4>Engine Oil: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-coolant" class="modal"><div class="modal-content"><h4>Coolant: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    <div id="modal-patchkit" class="modal"><div class="modal-content"><h4>Patch kit: Key Specifications</h4><p>Populate specs here...</p></div><div class="modal-footer"><a href="#!" class="modal-close waves-effect waves-red btn-flat">Close</a></div></div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Sidenav
+            var sidenavElems = document.querySelectorAll('.sidenav');
+            M.Sidenav.init(sidenavElems, {
+                closeOnClick: false
+            });
+
+            // Initialize Modals
+            // This initializes all elements with the class '.modal'
+            var modalElems = document.querySelectorAll('.modal');
+            M.Modal.init(modalElems);
+        });
+    </script>
+
+</body>
+</html>

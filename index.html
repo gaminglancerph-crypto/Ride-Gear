@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ride & Gear Moto Hub - Home</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Variables for easier color management */
+    :root {
+      --grad-start: #D32F2F; /* Your Brand Red */
+      --grad-end: #1d1d1f;   /* Dark background */
+      --brand-red: #e53935;  /* A slightly lighter red, also used for actions */
+      --off-white: #f5f5f5;
+    }
+
+    /* Global styling for dark mode */
+    * { box-sizing: border-box; }
+    body {
+      font-family: Roboto, sans-serif;
+      margin: 0;
+      background: #111; /* Very Dark Background */
+      color: #fff;
+    }
+
+    /* Navbar */
+    .my-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #1a1a1a; /* Darker grey for the navbar */
+    }
+    .my-navbar .nav-wrapper a {
+      color: #fff;
+    }
+
+    /* Adjustments for Sidenav to prevent overlap with navbar */
+    .sidenav {
+      padding-top: 56px; /* A safe value to push content below the default fixed navbar */
+    }
+
+    /* Hero / Brand section */
+    .hero {
+      padding: 40px 16px;
+      text-align: center;
+      /* Using the brand red for the gradient start */
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end) 60%);
+      min-height: 40vh;
+      display: grid;
+      place-items: center;
+    }
+    .hero h1 {
+      font-family: Poppins, sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      margin: 0 0 12px;
+      color: var(--brand-red); 
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-family: Poppins, sans-serif;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--brand-red);
+      /* Centered the section titles */
+      text-align: center;
+    }
+    
+    /* Advertisement Section Styling (FIXED DESIGN) */
+    #ad-section {
+      padding: 48px 16px;
+      background: #0b0b0b; 
+    }
+    .ad-card {
+        background: #1a1a1a; /* Dark background to match theme */
+        color: #fff; /* Light text */
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(229, 57, 53, 0.4); /* Red glow shadow for impact */
+        border: 2px solid var(--brand-red); /* Highlight border */
+        text-align: center;
+    }
+    .ad-card h2 {
+      font-family: Poppins, sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      color: var(--brand-red); /* Primary Brand Color for the title */
+      margin-top: 0;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .ad-card p {
+        font-size: 18px;
+        color: #ddd;
+        max-width: 800px;
+        margin: 0 auto 25px;
+        line-height: 1.6;
+    }
+    .ad-card .btn {
+      background: var(--brand-red) !important;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+    }
+    .ad-card .btn:hover {
+        background: #C62828 !important; /* Slightly darker red on hover */
+    }
+
+
+    /* Services Grid Styling */
+    #services { background:#121212; padding: 48px 0; }
+    .service-card { 
+      display:flex; 
+      align-items:flex-start; 
+      gap:12px;
+      padding:16px 16px 8px; 
+      min-height: 110px; 
+    }
+    .service-icon { 
+      font-size: 28px; 
+      color: var(--brand-red); 
+      margin-top: 4px; 
+    }
+    .service-title { 
+      font-weight: 700; 
+      line-height: 1.2;
+      /* Service title color for pop */
+      color: var(--brand-red);
+    }
+    .card.hoverable {
+        background: #1a1a1a; 
+        color: #fff;
+    }
+    .card-action p {
+        /* Brightened subtext color for better visibility */
+        color: #ccc !important; 
+    }
+
+
+    /* Product Cards */
+    #shop {
+        padding: 48px 0;
+    }
+    .my-card { 
+        background: #1a1a1a; 
+        color: #fff; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.5); 
+    }
+    .my-card .card-content p { color: #ccc; }
+    .my-card .btn {
+        background: var(--brand-red) !important;
+    }
+    /* Style for the card-title to show it's clickable */
+    .my-card .card-title {
+        font-family: Poppins, sans-serif;
+        font-weight: 700;
+        cursor: pointer; /* Add pointer cursor to indicate clickability */
+    }
+    .my-card .btn-flat {
+        /* Removed the specs button, so this styling is no longer needed */
+        display: none; 
+    }
+    
+    /* === FEATURED GEAR CUSTOM STYLING === */
+    /* Price Container */
+    .price-container {
+        display: flex;
+        justify-content: flex-end; /* Align prices to the right */
+        align-items: center;
+        margin-top: 10px; 
+        margin-bottom: 10px; 
+        border-top: 1px solid #2a2a2a; /* Subtle divider */
+        padding-top: 8px;
+    }
+
+    .original-price {
+        font-size: 15px;
+        color: #9e9e9e; 
+        text-decoration: line-through;
+        font-weight: 400;
+        margin-right: 15px; 
+    }
+
+    .sale-price {
+        font-family: Poppins, sans-serif;
+        font-weight: 800;
+        font-size: 22px; /* Slightly larger for impact */
+        color: var(--brand-red); 
+    }
+
+    /* SALE Badge Styling */
+    .sale-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 6px 12px;
+        background-color: #0b0b0b; 
+        color: var(--brand-red); 
+        font-family: Poppins, sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 85%); 
+        z-index: 10; 
+        border-bottom: 3px solid var(--brand-red);
+        box-shadow: -2px 2px 5px rgba(0,0,0,0.5);
+    }
+    .my-card .card-image {
+        position: relative;
+        overflow: hidden; 
+    }
+
+    /* CARD REVEAL STYLING (The New Design) */
+    .card-reveal p {
+        margin: 15px 0 10px;
+        font-weight: 500;
+        color: #ccc; /* Ensure description text is readable */
+    }
+    .card-reveal ul {
+        margin-top: 5px;
+        padding-left: 0;
+        list-style: none; /* Remove default list style */
+    }
+    .card-reveal ul li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #f0f0f0;
+    }
+    .card-reveal ul li i.material-icons {
+        margin-right: 8px;
+        font-size: 18px;
+        color: var(--brand-red); /* Use brand color for bullet points */
+    }
+    .card-reveal strong {
+        color: var(--brand-red); /* Highlight feature titles */
+    }
+
+    /* Footer (Reduced Height) */
+    footer { padding: 0; background: #0b0b0b; color: #ccc; }
+    footer a { color: #ccc; }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .ad-card h2 { font-size: 24px; }
+      .ad-card p { font-size: 16px; }
+      .price-container { justify-content: space-between; } /* Adjust alignment on mobile */
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="my-navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-wrapper container" style="padding:0 20px;">
+      <a href="index.html" class="brand-logo">
+        Ride & Gear
+      </a>
+      <a href="#" data-target="mobile-nav" class="sidenav-trigger" aria-label="Open menu">
+        <i class="material-icons">menu</i>
+      </a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down" style="display:flex; align-items:center; gap:20px;">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <ul class="sidenav" id="mobile-nav" aria-label="Mobile Navigation">
+    <li><a href="index.html">Home</a></li> 
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <section class="hero" id="home" aria-label="Hero">
+    <div>
+      <img src="/images /logo.png" alt="Ride & Gear Logo" width="300" style="display:block; margin:0 auto 12px;">
+      <h1>Welcome to Ride & Gear Motohub!</h1>
+      <p>Your Trusted Source for High-Quality Equipment, Protective Gear, and Motorcycle Services.</p>
+    </div>
+  </section>
+
+  <section id="ad-section" aria-label="Promotion Banner">
+    <div class="container">
+        <div class="ad-card">
+            <h2>Unleash Your Ride! Get The Best Gear!</h2>
+            <p>
+                Looking for the best quality items? Upgrade your ride and stay safe with our hand-picked selection of helmets, jackets, and accessories. We stock only the most reliable brands that meet professional 
+                safety standards. Don't compromise on protection!
+            </p>
+            <a href="products.html" class="btn waves-effect waves-light btn-large">
+                Shop Our Exclusive Deals Now!
+                <i class="material-icons right">arrow_forward</i>
+            </a>
+        </div>
+    </div>
+  </section>
+
+  <section id="services" aria-label="Our Services">
+    <div class="container">
+      <h3 class="section-title">Services We Provide</h3>
+
+      <div class="row" style="margin-top:8px;">
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">build</i>
+              <div>
+                <span class="service-title">General Motorcycle Repair</span>
+                <p style="margin:0; font-size:14px;">Diagnostics and repairs to keep you rolling.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">build_circle</i>
+              <div>
+                <span class="service-title">Motorcycle Maintenance</span>
+                <p style="margin:0; font-size:14px;">Routine service for peak performance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">opacity</i>
+              <div>
+                <span class="service-title">Oil Change and Tune Ups</span>
+                <p style="margin:0; font-size:14px;">Essential fluid replacement and engine efficiency tuning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">settings_input_component</i>
+              <div>
+                <span class="service-title">Tire Replacements & Balancing</span>
+                <p style="margin:0; font-size:14px;">Precision alignment for a safe, smooth ride.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">pan_tool</i>
+              <div>
+                <span class="service-title">Brake and Clutch Servicing</span>
+                <p style="margin:0; font-size:14px;">Essential checks for responsive control.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">color_lens</i>
+              <div>
+                <span class="service-title">Customizations and Modifications</span>
+                <p style="margin:0; font-size:14px;">Make your ride uniquely yours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">miscellaneous_services</i>
+              <div>
+                <span class="service-title">Specialized Services</span>
+                <p style="margin:0; font-size:14px;">Advanced diagnostics and manufacturer-specific repairs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">security</i> 
+              <div>
+                <span class="service-title">Safety and Riding Gear Services</span>
+                <p style="margin:0; font-size:14px;">Gear inspection, maintenance, and comms installation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card hoverable">
+            <div class="card-content service-card">
+              <i class="material-icons service-icon">upgrade</i>
+              <div>
+                <span class="service-title">Upgrades / Enhancements</span>
+                <p style="margin:0; font-size:14px;">Boosting performance and aesthetics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+  </section>
+
+  <section id="shop" aria-label="Shop Products">
+    <div class="container">
+      <h3 class="section-title">Featured Gear</h3> 
+      <div class="row">
+        
+        <div class="col s12 m6 l4">
+          <div class="card my-card hoverable">
+            <div class="card-image waves-effect waves-block waves-light">
+              <span class="sale-badge">30% OFF!</span> 
+              <img src="/images /helmet.jpeg" alt="Racing Helmet"> 
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Full Carbon Helmet<i class="material-icons right">more_vert</i></span>
+              <p>Lightweight, aerodynamic helmet with superior ventilation.</p>
+              
+              <div class="price-container">
+                  <span class="original-price">₱12,500.00</span> 
+                      <span class="sale-price">₱8,499.00</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <a href="products.html" class="btn waves-effect waves-light">Shop Now</a>
+            </div>
+            <div class="card-reveal" style="background:#2a2a2a; color:#fff;">
+              <span class="card-title">Full Carbon Helmet Specs<i class="material-icons right">close</i></span>
+              <p>
+                Safety and Shell:
+              </p>
+              <ul>
+                <li><i class="material-icons">check_circle</i>ECE/DOT Safety Rated.</li>
+                <li><i class="material-icons">check_circle</i>Lightweight Carbon Fiber Shell for maximum protection.</li>
+                <li><i class="material-icons">check_circle</i>Multi-density EPS foam for impact absorption.</li>
+              </ul>
+              <p>
+                Features:
+              </p>
+              <ul>
+                <li><i class="material-icons">star</i>Pinlock-ready Anti-Fog Visor.</li>
+                <li><i class="material-icons">star</i>Emergency Quick-Release Cheek Pad system.</li>
+                <li><i class="material-icons">star</i>Superior airflow management keeps you cool on the track.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <div class="card my-card hoverable">
+            <div class="card-image waves-effect waves-block waves-light">
+              <span class="sale-badge">BEST DEAL</span> 
+              <img src="/images /jacket.jpeg" alt="Moto Jacket">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">All-Weather Moto Jacket<i class="material-icons right">more_vert</i></span>
+              <p>Waterproof, abrasion-resistant with CE protection.</p>
+              
+              <div class="price-container">
+                  <span class="original-price">₱7,500.00</span> 
+                  <span class="sale-price">₱5,499.00</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <a href="products.html" class="btn waves-effect waves-light">Shop Now</a>
+            </div>
+            <div class="card-reveal" style="background:#2a2a2a; color:#fff;">
+              <span class="card-title">Moto Jacket Features<i class="material-icons right">close</i></span>
+              <p>
+                Materials & Protection:
+              </p>
+              <ul>
+                <li><i class="material-icons">check_circle</i>Constructed from 600D Highly Abrasion-Resistant Textile.</li>
+                <li><i class="material-icons">check_circle</i>Includes CE Level 2 armor in shoulders and elbows.</li>
+              </ul>
+              <p>
+                Comfort & Utility:
+              </p>
+              <ul>
+                <li><i class="material-icons">star</i>Removable thermal liner for Multi-Season Riding.</li>
+                <li><i class="material-icons">star</i>Dedicated Waterproof Membrane.</li>
+                <li><i class="material-icons">star</i>Features reflective piping and numerous adjustable vents.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m12 l4">
+          <div class="card my-card hoverable">
+            <div class="card-image waves-effect waves-block waves-light">
+              <span class="sale-badge">SALE!</span> 
+              <img src="/images /gloves.jpeg" alt="Riding Gloves">
+            </div>
+            <div class="card-content">
+              <span class="card-title activator">Premium Riding Gloves<i class="material-icons right">more_vert</i></span>
+              <p>Grip, protection, and comfort for long rides.</p>
+              
+              <div class="price-container">
+                  <span class="original-price">₱3,200.00</span> 
+                  <span class="sale-price">₱2,999.00</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <a href="products.html" class="btn waves-effect waves-light">Shop Now</a>
+            </div>
+            <div class="card-reveal" style="background:#2a2a2a; color:#fff;">
+              <span class="card-title">Riding Gloves Details<i class="material-icons right">close</i></span>
+              <p>
+                Construction:
+              </p>
+              <ul>
+                <li><i class="material-icons">check_circle</i>Made from premium Aniline Goat Leather.</li>
+                <li><i class="material-icons">check_circle</i>Reinforced palms with SuperFabric for slide protection.</li>
+              </ul>
+              <p>
+                Features:
+              </p>
+              <ul>
+                <li><i class="material-icons">star</i>Carbon Fiber knuckle protection.</li>
+                <li><i class="material-icons">star</i>Touchscreen Compatible index finger.</li>
+                <li><i class="material-icons">star</i>Pre-curved fingers for superior feel and grip.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="center-align" style="padding-top:20px;">
+          <a href="products.html" class="btn waves-effect waves-light" style="background:var(--brand-red);">
+            See All Products
+            <i class="material-icons right">shopping_cart</i>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer" style="background:#0b0b0b;">
+    <div class="footer-copyright" style="background: #000;">
+      <div class="container center-align">
+        © 2025 Ride & Gear Moto Hub
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    // Initialize Materialize components (Sidenav for mobile navigation)
+    document.addEventListener('DOMContentLoaded', function() {
+      var elems = document.querySelectorAll('.sidenav');
+      // Set the 'closeOnClick' option to false to keep the menu open after a link is pressed.
+      M.Sidenav.init(elems, {
+          closeOnClick: false
+      });
+    });
+  </script>
+
+</body>
+</html>
